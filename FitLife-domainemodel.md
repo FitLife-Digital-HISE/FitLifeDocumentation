@@ -1,4 +1,4 @@
-# HaaV - Strategisk domænemodel
+# FitLife - Strategisk domænemodel
 
 **Gruppe:** HISE  **Dato:** 24-11-2026
 
@@ -62,11 +62,11 @@
 Vi har ikke delt det mere op fordi, vores underdomæner har kun én bounded context og derfor kun ét regelsæt.
 ### Kontekst 1: Holdadministration
 
-| |                                                                                                                                                                                                                |
-|---|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Underdomæner** | Holdadministration                                                                                                                                                                                             |
-| **Nøglebegreber (og betydning *her*)** | **Hold:** Planlagt aktivitet, med tidspunkt og instruktør<br/>**Kategori:** fx Yoga, Hiit træning osv.<br/>Træner: den ansvarlige for holdet<br/>**Holdbeskrivelse:** information om holdets indhold og formål |
-| **Ejer data om** | classId, Title, category, describtion, participants, userId(fk), date, duration, capacity                                                                                                                      |
+| |                                                                                                                                                                                                                    |
+|---|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Underdomæner** | Holdadministration                                                                                                                                                                                                 |
+| **Nøglebegreber (og betydning *her*)** | **Hold:** Planlagt aktivitet, med tidspunkt og instruktør<br/>**Kategori:** fx Yoga, Hiit træning osv.<br/>**Træner:** den ansvarlige for holdet<br/>**Holdbeskrivelse:** information om holdets indhold og formål |
+| **Ejer data om** | classId, Title, category, describtion, participants, userId(fk), date, duration, capacity                                                                                                                          |
 
 ### Kontekst 2: Holdbooking
 
@@ -86,23 +86,24 @@ Vi har ikke delt det mere op fordi, vores underdomæner har kun én bounded cont
 
 ### Kontekst 4: Personlig træning
 
-| |                                                                                                                                                                                                                                                                        |
-|---|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Underdomæner** | Personlig træning                                                                                                                                                                                                                                                      |
-| **Nøglebegreber (og betydning *her*)** | **Personlig træner** ansvarlig for et eller flere medlemmers personlige træningsforløb<br/>**trænings anmodning:** medlem anmoder om træning<br/> **Træningsdata:** Data om medlemets udførte træning<br/>**Hjemmetræning:** Træning som medlemmet udføre uden træneren |
-| **Ejer data om** | PTId(personal training), userid(fk), status                                                                                                                                                                                                                            |
+| |                                                                                                                                                                                                                                                                         |
+|---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Underdomæner** | Personlig træning                                                                                                                                                                                                                                                       |
+| **Nøglebegreber (og betydning *her*)** | **Personlig træner** ansvarlig for et eller flere medlemmers personlige træningsforløb<br/>**Trænings anmodning:** medlem anmoder om træning<br/> **Træningsdata:** Data om medlemets udførte træning<br/>**Hjemmetræning:** Træning som medlemmet udføre uden træneren |
+| **Ejer data om** | PTId(personal training), userid(fk), status                                                                                                                                                                                                                             |
 
 ---
 
 ## Context map (Trin 4c)
 
-Indsæt jeres diagram her (billede, `.drawio`-fil eller PlantUML nedenfor) og udfyld relationstabellen.
+![img.png](img.png)
 
-| Fra (upstream) | Til (downstream) | Mønster | Hvorfor dette mønster? |
-|---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| Fra (upstream)        | Til (downstream)   | Mønster               | Hvorfor dette mønster?                                                                                                                                                                                                 |
+|-----------------------|--------------------|-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Medlemsadministration | Holdadministration | Anti-corruption Layer | Holdadministration skal kunne anvende eksisterende træneroplysninger til at tilknytte den ansvarlige træner til et hold uden at overtage det eksisterende systems domænemodel.                                         |
+| Medlemsadministration | Holdbooking        | Anti-corruption Layer | Holdbooking skal kunne identificere medlemmer og validere deres medlemsstatus uden at være bundet til det eksisterende systems datamodel                                                                               |
+| Medlemsadministration | Personlig træning  | Anti-corruption Layer | Personlig træning skal kunne anvende eksisterende medlemsoplysninger til at knytte træningsforløb og træningsdata til det rette medlem uden, at være bundet til det eksisterende systems datamodel.                    |
+| Holdadministration    | Holdbooking        | Customer/Supplier     | Holdbooking er afhængig af oplysninger om oprettede hold, tidspunkter og kapacitet. De to Bounded Contexts aftaler derfor en integrationskontrakt, som understøtter korrekt håndtering af tilmeldinger og afmeldinger. |
 
 <details>
 <summary>Valgfrit: PlantUML-skabelon (diagram-as-code, kan versionsstyres)</summary>
@@ -112,7 +113,7 @@ Indsæt jeres diagram her (billede, `.drawio`-fil eller PlantUML nedenfor) og ud
 skinparam componentStyle rectangle
 skinparam shadowing false
 
-package "HaaV" {
+package "FitLife" {
   [Kontekst A] as A
   [Kontekst B] as B
   [Kontekst C] as C
@@ -133,7 +134,9 @@ EXT --> C : Anti-corruption Layer
 ## Trin 5 - Konklusion
 
 **1. Kontekst vi vælger til næste lektion (taktisk DDD) — og hvorfor:**
+Vi vælger at arbejde videre med Holdbooking i taktisk DDD, da konteksten er en del af FitLifes kernedomæne og indeholder konkrete forretningsregler omkring tilmeldinger, afmeldinger og kapacitet, som vi ønsker at modellere mere detaljeret.
 
 **2. Hvor hører vores `CatalogService` fra M3.03 til? Én kontekst, eller flere?**
 
 **3. Hvem er "`User`" i vores `UserService`? Passer navnet med sproget i domænet?**
+En User kan i FitLife både være et medlem og en træner. Begrebet er derfor for generelt i domænesproget, da medlemmer og trænere har forskellige roller og ansvarsområder. Det vil være mere præcist at anvende Member og Trainer i de relevante Bounded Contexts.
