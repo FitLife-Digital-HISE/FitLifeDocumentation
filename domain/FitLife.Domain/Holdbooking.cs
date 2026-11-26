@@ -1,92 +1,32 @@
 namespace FitLife.Domain;
 
-public class Hold
+public class Holdbooking
 {
-    private readonly List<Holdbooking> _holdbookinger = new();
+    public Guid BookingId { get; private set; }
+    public Guid UserId { get; private set; }
+    public Tilmeldingsstatus Status { get; private set; }
 
-    public Guid Id { get; private set; }
-    public Guid ClassId { get; private set; }
-    public Kapacitet Kapacitet { get; private set; }
-
-    public IReadOnlyList<Holdbooking> Holdbookinger =>
-        _tilmeldinger.AsReadOnly();
-
-    public Hold(Guid classId, Kapacitet kapacitet)
+    public Tilmelding(Guid userId)
     {
-        if (classId == Guid.Empty)
+        if (userId == Guid.Empty)
         {
-            throw new ArgumentException("Holdet skal have et gyldigt ID.");
+            throw new ArgumentException(
+                "Medlemmet skal have et gyldigt ID.");
         }
 
-        
-        if (kapacitet == null)
-        {
-            throw new ArgumentNullException(nameof(kapacitet));
-        }
-
-        Id = Guid.NewGuid();
-        ClassId = classId;
-        Kapacitet = kapacitet;
+        BookingId = Guid.NewGuid();
+        UserId = userId;
+        Status = Tilmeldingsstatus.Aktiv;
     }
 
-    public void TilmeldMedlem(Guid userId)
+    public void Afmeld()
     {
-        if (BeregnLedigePladser() <= 0)
+        if (Status != Tilmeldingsstatus.Aktiv)
         {
             throw new DomæneRegelBrudt(
-                "Der er ikke flere ledige pladser på holdet.");
+                "Medlemmet er ikke aktivt tilmeldt.");
         }
 
-        if (_holdbookinger.Any(t =>
-                t.UserId == userId &&
-                t.Status == Tilmeldingsstatus.Aktiv))
-        {
-            throw new DomæneRegelBrudt(
-                "Medlemmet er allerede tilmeldt holdet.");
-        }
-
-        _holdbookinger.Add(new Tilmelding(userId));
-    }
-
-    public void AfmeldMedlem(Guid userId)
-    {
-        var holdbooking = _holdbookinger.FirstOrDefault(t =>
-            t.UserId == userId &&
-            t.Status == Tilmeldingsstatus.Aktiv);
-
-        if (holdbooking == null)
-        {
-            throw new DomæneRegelBrudt(
-                "Medlemmet har ingen aktiv tilmelding.");
-        }
-
-        holdbooking.Afmeld();
-    }
-
-    public int BeregnLedigePladser()
-    {
-        int antalTilmeldte = _holdbookinger.Count(t =>
-            t.Status == Tilmeldingsstatus.Aktiv);
-
-        return Kapacitet.MaksAntal - antalTilmeldte;
-    }
-
-    public void ÆndrKapacitet(Kapacitet kapacitet)
-    {
-        if (kapacitet == null)
-        {
-            throw new ArgumentNullException(nameof(kapacitet));
-        }
-
-        int antalTilmeldte = _holdbookinger.Count(t =>
-            t.Status == Tilmeldingsstatus.Aktiv);
-
-        if (kapacitet.MaksAntal < antalTilmeldte)
-        {
-            throw new DomæneRegelBrudt(
-                "Kapaciteten må ikke være mindre end antallet af aktive tilmeldinger.");
-        }
-
-        Kapacitet = kapacitet;
+        Status = Tilmeldingsstatus.Afmeldt;
     }
 }
