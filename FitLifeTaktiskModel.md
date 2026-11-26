@@ -11,15 +11,13 @@
 | Nr. | Begreb                      | E/V/X | Begrundelse (kun hvis den ikke er indlysende)                  | Hvis X: hvilken kontekst, og hvad kender vi den ved? |
 |---|-----------------------------|-------|----------------------------------------------------------------|---|
 | 1 | Hold                 | E     | Har sin egen identitet og håndterer reservationer til et hold. | |
-| 2 | HoldBooking                   | E     | Har et unikt bookingId.                                        | |
-| 3 | Hold                       | X     | Ejes af Holdadministration. Refereres ved classId.             | |
-| 4 | Holdbeskrivelse                  | X     | Ejes af Holdadministration.                                    | |
-| 5 | Kategori                        | X     | Ejes af Holdadministration.                                    | |
-| 6 | User | X     | User kommer fra Medlemsadministration.        | |
-| 7 | Kapacitet              | V     |   Angiver det maksimale antal deltagere.                                                             | |
-| 8 | Antal tilmeldte                       | V     |      Angiver antallet af aktuelle tilmeldinger.                                                          | |
-| 9 | Tilmeldingsstatus                       | V     |     Beskriver tilmeldingens aktuelle status.                                                           | |
-| 10 | Varighed               | X     |      Ejes af Holdadministration.                                                          | |
+| 2 | HoldBooking                   | X     | Har et unikt bookingId.                                        | |
+| 3 | Holdbeskrivelse                  | V    | Ejes af Holdadministration.                                    | |
+| 4 | Kategori                        | V    | Type af træning                                   | |
+| 5 | User | X     | User kommer fra Medlemsadministration.        | |
+| 6 | Kapacitet              | V     |   Angiver det maksimale antal deltagere.                                                             | |
+| 7 | Participants                       | V     |     Antallet af bookinger                                                           | |
+| 8 | Varighed               | V     |      .                                                          | |
 
 **Vi er uenige om:** _______________________________________
 
@@ -30,9 +28,9 @@
 
 | |             |
 |---|-------------|
-| **Rod** | Holdbooking |
-| **Børn (entiteter der ikke findes uden roden)** | Tilmelding  |
-| **Værdiobjekter** |  Kapacitet, Tilmeldingsstatus           |
+| **Rod** | Hold |
+| **Børn (entiteter der ikke findes uden roden)** | HoldBooking  |
+| **Værdiobjekter** |  Kapacitet, Participants, Duration, Category           |
 | **Refereret ved Id (og hvorfor)** |   ClassId og UserId, da de tilhører andre kontekster        |
 
 ### Invarianter
