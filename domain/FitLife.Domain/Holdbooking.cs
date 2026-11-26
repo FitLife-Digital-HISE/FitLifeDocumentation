@@ -1,17 +1,17 @@
 namespace FitLife.Domain;
 
-public class Holdbooking
+public class Hold
 {
-    private readonly List<Tilmelding> _tilmeldinger = new();
+    private readonly List<Holdbooking> _holdbookinger = new();
 
     public Guid Id { get; private set; }
     public Guid ClassId { get; private set; }
     public Kapacitet Kapacitet { get; private set; }
 
-    public IReadOnlyList<Tilmelding> Tilmeldinger =>
+    public IReadOnlyList<Holdbooking> Holdbookinger =>
         _tilmeldinger.AsReadOnly();
 
-    public Holdbooking(Guid classId, Kapacitet kapacitet)
+    public Hold(Guid classId, Kapacitet kapacitet)
     {
         if (classId == Guid.Empty)
         {
@@ -36,7 +36,7 @@ public class Holdbooking
                 "Der er ikke flere ledige pladser på holdet.");
         }
 
-        if (_tilmeldinger.Any(t =>
+        if (_holdbookinger.Any(t =>
                 t.UserId == userId &&
                 t.Status == Tilmeldingsstatus.Aktiv))
         {
@@ -44,27 +44,27 @@ public class Holdbooking
                 "Medlemmet er allerede tilmeldt holdet.");
         }
 
-        _tilmeldinger.Add(new Tilmelding(userId));
+        _holdbookinger.Add(new Tilmelding(userId));
     }
 
     public void AfmeldMedlem(Guid userId)
     {
-        var tilmelding = _tilmeldinger.FirstOrDefault(t =>
+        var holdbooking = _holdbookinger.FirstOrDefault(t =>
             t.UserId == userId &&
             t.Status == Tilmeldingsstatus.Aktiv);
 
-        if (tilmelding == null)
+        if (holdbooking == null)
         {
             throw new DomæneRegelBrudt(
                 "Medlemmet har ingen aktiv tilmelding.");
         }
 
-        tilmelding.Afmeld();
+        holdbooking.Afmeld();
     }
 
     public int BeregnLedigePladser()
     {
-        int antalTilmeldte = _tilmeldinger.Count(t =>
+        int antalTilmeldte = _holdbookinger.Count(t =>
             t.Status == Tilmeldingsstatus.Aktiv);
 
         return Kapacitet.MaksAntal - antalTilmeldte;
@@ -77,7 +77,7 @@ public class Holdbooking
             throw new ArgumentNullException(nameof(kapacitet));
         }
 
-        int antalTilmeldte = _tilmeldinger.Count(t =>
+        int antalTilmeldte = _holdbookinger.Count(t =>
             t.Status == Tilmeldingsstatus.Aktiv);
 
         if (kapacitet.MaksAntal < antalTilmeldte)

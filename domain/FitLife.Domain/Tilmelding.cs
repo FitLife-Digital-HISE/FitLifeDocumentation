@@ -1,6 +1,6 @@
 namespace FitLife.Domain;
 
-public class Tilmelding
+public class Holdbooking
 {
     public Guid BookingId { get; private set; }
     public Guid UserId { get; private set; }
