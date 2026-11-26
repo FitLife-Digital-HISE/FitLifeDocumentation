@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FitLife.Domain.Tests/FitLife.Domain.Tests.csproj" />
+  <Project Path="FitLife.Domain/FitLife.Domain.csproj" />
+</Solution>
