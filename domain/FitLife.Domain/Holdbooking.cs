@@ -18,6 +18,7 @@ public class Hold
             throw new ArgumentException("Holdet skal have et gyldigt ID.");
         }
 
+        
         if (kapacitet == null)
         {
             throw new ArgumentNullException(nameof(kapacitet));
