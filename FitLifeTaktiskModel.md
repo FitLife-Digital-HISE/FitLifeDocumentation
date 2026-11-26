@@ -16,7 +16,6 @@
 | 4 | Holdbeskrivelse                  | X     | Ejes af Holdadministration.                                    | |
 | 5 | Kategori                        | X     | Ejes af Holdadministration.                                    | |
 | 6 | User | X     | User kommer fra Medlemsadministration.        | |
-
 | 7 | Kapacitet              | V     |   Angiver det maksimale antal deltagere.                                                             | |
 | 8 | Antal tilmeldte                       | V     |      Angiver antallet af aktuelle tilmeldinger.                                                          | |
 | 9 | Tilmeldingsstatus                       | V     |     Beskriver tilmeldingens aktuelle status.                                                           | |
