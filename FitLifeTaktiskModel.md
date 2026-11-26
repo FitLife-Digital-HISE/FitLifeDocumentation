@@ -103,7 +103,7 @@ Holdbooking-aggregatet i Holdbooking-konteksten beskytter reglen om, at antallet
 
 **Fælles skitse:** indsæt foto eller diagram her.
 
-![Fælles skitse](img2.png)
+![img_1.png](img_1.png)
 
 
 ## Opgave E - Hjemme
