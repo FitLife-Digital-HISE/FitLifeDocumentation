@@ -10,17 +10,16 @@
 
 | Nr. | Begreb                      | E/V/X | Begrundelse (kun hvis den ikke er indlysende)                  | Hvis X: hvilken kontekst, og hvad kender vi den ved? |
 |---|-----------------------------|-------|----------------------------------------------------------------|---|
-| 1 | Holdbooking                 | E     | Har sin egen identitet og håndterer reservationer til et hold. | |
-| 2 | Tilmelding                   | E     | Har et unikt bookingId.                                        | |
+| 1 | Hold                 | E     | Har sin egen identitet og håndterer reservationer til et hold. | |
+| 2 | HoldBooking                   | E     | Har et unikt bookingId.                                        | |
 | 3 | Hold                       | X     | Ejes af Holdadministration. Refereres ved classId.             | |
 | 4 | Holdbeskrivelse                  | X     | Ejes af Holdadministration.                                    | |
 | 5 | Kategori                        | X     | Ejes af Holdadministration.                                    | |
-| 6 | Træner | X     | Trænerens oplysninger kommer fra Medlemsadministration.        | |
-| 7 | Medlem                      | X     |   Ejes af Medlemsadministration. Refereres ved userId.                                                             | |
-| 8 | Kapacitet              | V     |   Angiver det maksimale antal deltagere.                                                             | |
-| 9 | Antal tilmeldte                       | V     |      Angiver antallet af aktuelle tilmeldinger.                                                          | |
-| 10 | Tilmeldingsstatus                       | V     |     Beskriver tilmeldingens aktuelle status.                                                           | |
-| 13 | Varighed               | X     |      Ejes af Holdadministration.                                                          | |
+| 6 | User | X     | User kommer fra Medlemsadministration.        | |
+| 7 | Kapacitet              | V     |   Angiver det maksimale antal deltagere.                                                             | |
+| 8 | Antal tilmeldte                       | V     |      Angiver antallet af aktuelle tilmeldinger.                                                          | |
+| 9 | Tilmeldingsstatus                       | V     |     Beskriver tilmeldingens aktuelle status.                                                           | |
+| 10 | Varighed               | X     |      Ejes af Holdadministration.                                                          | |
 
 **Vi er uenige om:** _______________________________________
 
