@@ -10,8 +10,8 @@
 
 | Nr. | Begreb                      | E/V/X | Begrundelse (kun hvis den ikke er indlysende)                  | Hvis X: hvilken kontekst, og hvad kender vi den ved? |
 |---|-----------------------------|-------|----------------------------------------------------------------|---|
-| 1 | Holdbooking                 | E     | Har sin egen identitet og håndterer reservationer til et hold. | |
-| 2 | Tilmelding                   | E     | Har et unikt bookingId.                                        | |
+| 1 | Hold                 | E     | Har sin egen identitet og håndterer reservationer til et hold. | |
+| 2 | HoldBooking                   | E     | Har et unikt bookingId.                                        | |
 | 3 | Hold                       | X     | Ejes af Holdadministration. Refereres ved classId.             | |
 | 4 | Holdbeskrivelse                  | X     | Ejes af Holdadministration.                                    | |
 | 5 | Kategori                        | X     | Ejes af Holdadministration.                                    | |
