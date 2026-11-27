@@ -96,7 +96,7 @@ Vi har ikke delt det mere op fordi, vores underdomæner har kun én bounded cont
 
 ## Context map (Trin 4c)
 
-![img.png](img.png)
+![Context-map.png](Context-map.png)
 
 | Fra (upstream)        | Til (downstream)   | Mønster               | Hvorfor dette mønster?                                                                                                                                                                                                 |
 |-----------------------|--------------------|-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

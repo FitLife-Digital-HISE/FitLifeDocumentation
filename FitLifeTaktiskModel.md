@@ -89,10 +89,10 @@ Hændelsen ClassBooked krydser grænsen mellem Holdadministration og Holdbooking
 
 **Fælles skitse:** 
 
-![img_1.png](img_1.png)
+![Domæne-hændelse](Domæne-hændelse.png)
 
 
-## Opgave E - Hjemme
+## Opgave E 
 
 ### Klassediagram
 
