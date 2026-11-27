@@ -87,7 +87,7 @@ Holdbooking og Holdadministration placeres i et' aggregat, hvor Holdadministrati
 Hændelsen ClassBooked krydser grænsen mellem Holdadministration og Holdbooking. Når Holdadministration får besked om en ny booking fra HoldBooking med status "Booked", skal den ændre sin værdi for participants med +1. 
 
 
-**Fælles skitse:** indsæt foto eller diagram her.
+**Fælles skitse:** 
 
 ![img_1.png](img_1.png)
 
