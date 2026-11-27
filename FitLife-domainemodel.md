@@ -60,37 +60,37 @@
 
 ## Tabel 4 - Afgrænsede kontekster / Bounded Contexts
 Vi har ikke delt det mere op fordi, vores underdomæner har kun én bounded context og derfor kun ét regelsæt.
-### Kontekst 1: Holdadministration
+### Kontekst 1: Holdadministration / Class administration
 
-| |                                                                                                                                                                                                                    |
-|---|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Underdomæner** | Holdadministration                                                                                                                                                                                                 |
-| **Nøglebegreber (og betydning *her*)** | **Hold:** Planlagt aktivitet, med tidspunkt og instruktør<br/>**Kategori:** fx Yoga, Hiit træning osv.<br/>**Træner:** den ansvarlige for holdet<br/>**Holdbeskrivelse:** information om holdets indhold og formål |
-| **Ejer data om** | classId, Title, category, describtion, participants, userId(fk), date, duration, capacity                                                                                                                          |
+| |                                                                                                                                                                                                                                                     |
+|---|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Underdomæner** | Holdadministration / Class administration                                                                                                                                                                                                                         |
+| **Nøglebegreber (og betydning *her*)** | **Hold/Class:** Planlagt aktivitet, med tidspunkt og instruktør<br/>**Kategori/Category:** fx Yoga, Hiit træning osv.<br/>**Træner/Coach:** den ansvarlige for holdet<br/>**Holdbeskrivelse/Description:** information om holdets indhold og formål |
+| **Ejer data om** | classId, Title, category, describtion, participants, userId(fk), date, duration, capacity                                                                                                                                                           |
 
-### Kontekst 2: Holdbooking
+### Kontekst 2: Holdbooking / Class Booking
 
-| |                                                                                                            |
-|---|------------------------------------------------------------------------------------------------------------|
-| **Underdomæner** | Holdbooking                                                                                                |
-| **Nøglebegreber (og betydning *her*)** | **Tilmelding:** medlems reservation af en plads på et hold<br/>**Afmelding:** Annulering af sin tilmelding |
-| **Ejer data om** | bookingId, classId(fk), userId(fk).                                                                        |
+| |                                                                                                                                |
+|---|--------------------------------------------------------------------------------------------------------------------------------|
+| **Underdomæner** | Holdbooking / Class Booking                                                                                                    |
+| **Nøglebegreber (og betydning *her*)** | **Tilmelding/booking:** medlems reservation af en plads på et hold<br/>**Afmelding/cancelation:** Annulering af sin tilmelding |
+| **Ejer data om** | bookingId, classId(fk), userId(fk).                                                                                            |
 
-### Kontekst 3: Medlemsadmnistration
+### Kontekst 3: Medlemsadmnistration /  Memberadministration
 
-| |                                                                                                         |
-|---|---------------------------------------------------------------------------------------------------------|
-| **Underdomæner** | Medlemsadmnistration                                                                                    |
+| |                                                                                                                 |
+|---|-----------------------------------------------------------------------------------------------------------------|
+| **Underdomæner** | Medlemsadmnistration / me                                                                                       |
 | **Nøglebegreber (og betydning *her*)** | **Medlem** Aktivt medlemsskab i FitLife Fitness<br/>**Adgangsbrik:** giver medlemmer adgang til fitnesscenteret |
-| **Ejer data om** | userId, Name, e-mail, phone                                                                             |
+| **Ejer data om** | userId, Name, e-mail, phone                                                                                     |
 
-### Kontekst 4: Personlig træning
+### Kontekst 4: Personlig træning / personal training
 
-| |                                                                                                                                                                                                                                                                         |
-|---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Underdomæner** | Personlig træning                                                                                                                                                                                                                                                       |
-| **Nøglebegreber (og betydning *her*)** | **Personlig træner** ansvarlig for et eller flere medlemmers personlige træningsforløb<br/>**Trænings anmodning:** medlem anmoder om træning<br/> **Træningsdata:** Data om medlemets udførte træning<br/>**Hjemmetræning:** Træning som medlemmet udføre uden træneren |
-| **Ejer data om** | PTId(personal training), userid(fk), status                                                                                                                                                                                                                             |
+| |                                                                                                                                                                                                                                                                                                                              |
+|---|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Underdomæner** | Personlig træning / Personal Training                                                                                                                                                                                                                                                                                        |
+| **Nøglebegreber (og betydning *her*)** | **Personlig træner/ Personal coach ** ansvarlig for et eller flere medlemmers personlige træningsforløb<br/>**Trænings anmodning/status :** medlem anmoder om træning<br/> **Træningsdata/Trainingsdata:** Data om medlemets udførte træning<br/>**Hjemmetræning/Home training:** Træning som medlemmet udføre uden træneren |
+| **Ejer data om** | PTId(personal training), userid(fk), status                                                                                                                                                                                                                                                                                  |
 
 ---
 
@@ -133,10 +133,9 @@ EXT --> C : Anti-corruption Layer
 
 ## Trin 5 - Konklusion
 
-**1. Kontekst vi vælger til næste lektion (taktisk DDD) — og hvorfor:**
-Vi vælger at arbejde videre med Holdbooking i taktisk DDD, da konteksten er en del af FitLifes kernedomæne og indeholder konkrete forretningsregler omkring tilmeldinger, afmeldinger og kapacitet, som vi ønsker at modellere mere detaljeret.
+**1. Kontekst vi vælger tage arbejdet videre med i taktisk DDD — og hvorfor:**
+Vi vælger at arbejde videre med Holdadministration i taktisk DDD. Det er vigtigt, at medlemmerne nemt kan tilmelde sig de hold, de ønsker at deltage på. En velfungerende bookingproces sikrer, at der ikke sker dobbeltbookinger, og at holdenes kapacitet ikke overskrides. Samtidig skal systemet kunne håndtere afmeldinger, så pladser bliver tilgængelige for andre medlemmer. Det gør Holdbooking relevant at arbejde videre med i taktisk DDD.
 
-**2. Hvor hører vores `CatalogService` fra M3.03 til? Én kontekst, eller flere?**
 
 **3. Hvem er "`User`" i vores `UserService`? Passer navnet med sproget i domænet?**
-En User kan i FitLife både være et medlem og en træner. Begrebet er derfor for generelt i domænesproget, da medlemmer og trænere har forskellige roller og ansvarsområder. Det vil være mere præcist at anvende Member og Trainer i de relevante Bounded Contexts.
+En User kan i FitLife både være et medlem og en træner. Begrebet er derfor for generelt i domænesproget, da medlemmer og trænere har forskellige roller og ansvarsområder.
