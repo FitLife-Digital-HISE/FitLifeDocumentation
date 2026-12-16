@@ -86,11 +86,11 @@ Vi har ikke delt det mere op fordi, vores underdomæner har kun én bounded cont
 
 ### Kontekst 4: Personlig træning / personal training
 
-| |                                                                                                                                                                                                                                                                                                                              |
-|---|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Underdomæner** | Personlig træning / Personal Training                                                                                                                                                                                                                                                                                        |
-| **Nøglebegreber (og betydning *her*)** | **Personlig træner/ Personal coach ** ansvarlig for et eller flere medlemmers personlige træningsforløb<br/>**Trænings anmodning/status :** medlem anmoder om træning<br/> **Træningsdata/Trainingsdata:** Data om medlemets udførte træning<br/>**Hjemmetræning/Home training:** Træning som medlemmet udføre uden træneren |
-| **Ejer data om** | PTId(personal training), userid(fk), status                                                                                                                                                                                                                                                                                  |
+| |                                                                                                                                                                                                                                                                                                                             |
+|---|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Underdomæner** | Personlig træning / Personal Training                                                                                                                                                                                                                                                                                       |
+| **Nøglebegreber (og betydning *her*)** | **Personlig træner/ Personal coach** ansvarlig for et eller flere medlemmers personlige træningsforløb<br/>**Trænings anmodning/status :** medlem anmoder om træning<br/> **Træningsdata/Trainingsdata:** Data om medlemets udførte træning<br/>**Hjemmetræning/Home training:** Træning som medlemmet udføre uden træneren |
+| **Ejer data om** | PTId(personal training), userid(fk), status                                                                                                                                                                                                                                                                                 |
 
 ---
 
@@ -105,29 +105,6 @@ Vi har ikke delt det mere op fordi, vores underdomæner har kun én bounded cont
 | Medlemsadministration | Personlig træning  | Anti-corruption Layer | Personlig træning skal kunne anvende eksisterende medlemsoplysninger til at knytte træningsforløb og træningsdata til det rette medlem uden, at være bundet til det eksisterende systems datamodel.                    |
 | Holdadministration    | Holdbooking        | Customer/Supplier     | Holdbooking er afhængig af oplysninger om oprettede hold, tidspunkter og kapacitet. De to Bounded Contexts aftaler derfor en integrationskontrakt, som understøtter korrekt håndtering af tilmeldinger og afmeldinger. |
 
-<details>
-<summary>Valgfrit: PlantUML-skabelon (diagram-as-code, kan versionsstyres)</summary>
-
-```plantuml
-@startuml
-skinparam componentStyle rectangle
-skinparam shadowing false
-
-package "FitLife" {
-  [Kontekst A] as A
-  [Kontekst B] as B
-  [Kontekst C] as C
-}
-
-[Eksternt system] as EXT
-
-A --> B : Customer/Supplier
-A --> C : Open Host Service
-EXT --> C : Anti-corruption Layer
-@enduml
-```
-
-</details>
 
 ---
 
